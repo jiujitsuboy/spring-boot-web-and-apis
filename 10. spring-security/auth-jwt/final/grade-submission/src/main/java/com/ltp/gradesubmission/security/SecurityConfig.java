@@ -36,9 +36,9 @@ public class SecurityConfig {
             .antMatchers(HttpMethod.POST, SecurityConstants.REGISTER_PATH).permitAll()
             .anyRequest().authenticated()
             .and()
-            .addFilterBefore(new ExceptionHandlerFilter(), AuthenticationFilter.class)
-            .addFilter(authenticationFilter)
-            .addFilterAfter(new JWTAuthorizationFilter(), AuthenticationFilter.class)
+            .addFilterBefore(new ExceptionHandlerFilter(), AuthenticationFilter.class) //This make filter ExceptionHandlerFilter runs before AuthenticationFilter.
+            .addFilter(authenticationFilter) //our custom UsernamePasswordAuthenticationFilter, this filter only is going to be executed if the request has to /authenticate, for the rest of path, this will be skipped
+            .addFilterAfter(new JWTAuthorizationFilter(), AuthenticationFilter.class) //This make filter JWTAuthorizationFilter runs after AuthenticationFilter.
             .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         return http.build();
     }

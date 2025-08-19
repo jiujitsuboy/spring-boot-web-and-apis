@@ -48,7 +48,10 @@ public class Student {
     private List<Grade> grades;
 
     @JsonIgnore
+    //any of the two entities is not going to have the foreign key, so we can decide where we can put the mappedBy
+    //at the end the foreign keys are going to be defined in the Join Table which is created as another table by the @JoinTable annotation
     @ManyToMany(mappedBy = "students")
+    //using a Set avoid duplicates students enrolled more than once in a course
     private Set<Course> courses;
 
 }

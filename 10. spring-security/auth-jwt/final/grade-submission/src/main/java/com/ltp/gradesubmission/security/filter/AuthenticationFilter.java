@@ -24,7 +24,7 @@ import com.ltp.gradesubmission.security.manager.CustomAuthenticationManager;
 
 import lombok.AllArgsConstructor;
 
-
+//This filter needs to be added to the SecurityFilterChain to be used.
 @AllArgsConstructor
 public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
 
@@ -34,10 +34,15 @@ public class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response)
             throws AuthenticationException {
         try {
+            //request.getInputStream() extracts the body of the request as binary data
             User user = new ObjectMapper().readValue(request.getInputStream(), User.class);
             Authentication authentication = new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword());
             return authenticationManager.authenticate(authentication);
         } catch (IOException e) {
+            /*We dont throw a custom exception here because the controller advisor we define (ApplicationExceptionHandler)
+             will not catch it. Because for being able to do that, the dispatcher servlet has to being executed, and spring filters
+             run before the request his the dispatcher servlet.
+             */
             throw new RuntimeException();
         } 
     }

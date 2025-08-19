@@ -37,8 +37,9 @@ public class Student {
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
+    @JsonIgnore //This remove this field to be JSON Serialized when you return a Student object
+    //cascade = CascadeType.ALL indicates if we remove the Student (in this case, because there are other operations) we need to remove also the grade associated to this student.
+    @OneToMany(mappedBy = "student", cascade = CascadeType.REMOVE)
     private List<Grade> grades;
     
 }

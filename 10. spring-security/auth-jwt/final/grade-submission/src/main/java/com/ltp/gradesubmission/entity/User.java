@@ -35,6 +35,11 @@ public class User {
 	@Column(nullable = false, unique = true)
 	private String username;
 
+/*	@JsonIgnore // Naive we can think that no returning the password in the json serialization will prevent to not return the password on the response send to the client
+	but if we do that, the @NotBlank(message =  "password cannot be blank") validation will be trigger out.
+
+	So the solution is to not return the user at all in the response request (more exactly in the endpoint /user/register)
+ */
 	@NotBlank(message =  "password cannot be blank")
     @NonNull
 	@Column(nullable = false)

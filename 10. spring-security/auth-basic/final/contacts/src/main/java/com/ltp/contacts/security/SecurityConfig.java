@@ -19,24 +19,32 @@ import lombok.AllArgsConstructor;
 public class SecurityConfig {
 
     private BCryptPasswordEncoder passwordEncoder;
-    
+
+    /*when this bean is configured, the login web page that spring adds by default is not longer presented
+    to the user. Now the browser will open a dialog box asking for the user and password to enforce Basic Auth
+    */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .csrf().disable()
-            .authorizeRequests()
+            .authorizeRequests()//enable authorization on any request
             .antMatchers(HttpMethod.DELETE, "/delete/*/contact").hasRole("ADMIN")
             .antMatchers(HttpMethod.POST).hasAnyRole("ADMIN", "USER")
             .antMatchers(HttpMethod.GET).permitAll()
-            .anyRequest().authenticated()
+            .anyRequest().authenticated() //state that any request needs authorization
             .and()
-            .httpBasic()
+            .httpBasic()//enforce basic authentication as authentication method for any request
             .and()
             .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
 
         return http.build();
     }
 
+    /*This Bean configures Spring service to create and store in memory this two users. So when he wants to
+    validate a set of credentials, this is going to be the users he knows (like a table user in a DB)
+
+    We can instead use a real Database to get this users
+     */
     @Bean
     public UserDetailsService users() {
         UserDetails admin = User.builder()

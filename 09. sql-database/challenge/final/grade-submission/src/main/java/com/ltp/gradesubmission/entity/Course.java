@@ -52,6 +52,7 @@ public class Course {
 
     @JsonIgnore
     @ManyToMany
+    //The foreign keys are going to be defined in the Join Table which is created as another table by the @JoinTable annotation
     @JoinTable(
         name = "course_student",
         joinColumns = @JoinColumn(name = "course_id", referencedColumnName = "id"),
